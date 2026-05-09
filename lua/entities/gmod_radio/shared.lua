@@ -15,3 +15,13 @@ function ENT:SetupDataTables()
 	self:NetworkVar("Float", 0, "RadioVolume")
 	self:NetworkVar("String", 1, "RadioTitle")
 end
+
+-- Регистрируем сетевые сообщения на сервере
+if SERVER then
+	util.AddNetworkString("RadioOpenMenu")
+	util.AddNetworkString("RadioPlay")
+	util.AddNetworkString("RadioStop")
+	util.AddNetworkString("RadioVolumeChange")
+	util.AddNetworkString("RadioTogglePause")
+	util.AddNetworkString("RadioTogglePauseRequest")
+end
