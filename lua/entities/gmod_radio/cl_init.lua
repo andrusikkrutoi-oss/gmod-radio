@@ -31,18 +31,18 @@ function ENT:Draw()
 		local statusColor = self:GetNWBool("RadioPlaying") and Color(100, 255, 100, 255) or Color(255, 100, 100, 255)
 		draw.SimpleText(status, "DermaDefault", 150, 70, statusColor, TEXT_ALIGN_CENTER)
 		
-		-- Громкость
+		-- Громкость (используем DermaDefault вместо DermaSmall)
 		local volume = math.Round(self:GetNWFloat("RadioVolume", 0.5) * 100)
-		draw.SimpleText("Громкость: " .. volume .. "%", "DermaSmall", 150, 95, Color(150, 150, 150, 255), TEXT_ALIGN_CENTER)
+		draw.SimpleText("Громкость: " .. volume .. "%", "DermaDefault", 150, 95, Color(150, 150, 150, 255), TEXT_ALIGN_CENTER)
 		
 		-- Совет
-		draw.SimpleText("[E] для открытия меню", "DermaSmall", 150, 125, Color(100, 150, 200, 255), TEXT_ALIGN_CENTER)
+		draw.SimpleText("[E] для открытия меню", "DermaDefault", 150, 125, Color(100, 150, 200, 255), TEXT_ALIGN_CENTER)
 		
 	cam.End3D2D()
 end
 
 function ENT:Think()
-	end
+end
 
 -- Сетевые сообщения для управления
 net.Receive("RadioOpenMenu", function()

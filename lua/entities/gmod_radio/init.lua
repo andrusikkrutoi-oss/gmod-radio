@@ -92,7 +92,7 @@ function ENT:Use(activator, caller)
 end
 
 -- Консольные команды
-conCommand("radio_play", function(ply, cmd, args)
+concommand.Add("radio_play", function(ply, cmd, args)
 	local radio = args[1] and Entity(tonumber(args[1]))
 	local url = args[2]
 	local title = table.concat(args, " ", 3) or "Радио"
@@ -104,7 +104,7 @@ conCommand("radio_play", function(ply, cmd, args)
 	end
 end)
 
-conCommand("radio_stop", function(ply, cmd, args)
+concommand.Add("radio_stop", function(ply, cmd, args)
 	local radio = args[1] and Entity(tonumber(args[1]))
 	
 	if IsValid(radio) and radio:GetClass() == "gmod_radio" then
@@ -114,13 +114,23 @@ conCommand("radio_stop", function(ply, cmd, args)
 	end
 end)
 
-conCommand("radio_volume", function(ply, cmd, args)
+concommand.Add("radio_volume", function(ply, cmd, args)
 	local radio = args[1] and Entity(tonumber(args[1]))
 	local volume = args[2] and tonumber(args[2]) or 0.5
 	
 	if IsValid(radio) and radio:GetClass() == "gmod_radio" then
 		if ply:GetPos():Distance(radio:GetPos()) <= 300 then
 			radio:SetRadioVolume(volume)
+		end
+	end
+end)
+
+-- Обработка сообщения паузы
+net.Receive("RadioTogglePauseRequest", function(len, ply)
+	local radio = net.ReadEntity()
+	if IsValid(radio) and radio:GetClass() == "gmod_radio" then
+		if ply:GetPos():Distance(radio:GetPos()) <= 300 then
+			radio:TogglePause()
 		end
 	end
 end)
